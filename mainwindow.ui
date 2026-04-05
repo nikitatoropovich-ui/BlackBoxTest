@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Аэропорт - Управление полётами</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ (два ряда) -->
+    <item>
+     <widget class="QWidget" name="topPanel" native="true">
+      <layout class="QVBoxLayout" name="verticalLayoutTop">
+
+       <!-- Ряд 1: файловые операции -->
+       <item>
+        <widget class="QWidget" name="row1" native="true">
+         <layout class="QHBoxLayout" name="horizontalLayoutRow1">
+          <item>
+           <widget class="QPushButton" name="openAircraftButton">
+            <property name="text">
+             <string>Открыть справочник</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="openFlightsButton">
+            <property name="text">
+             <string>Открыть расписание</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="saveFlightsButton">
+            <property name="text">
+             <string>Сохранить расписание</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacerRow1">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Ряд 2: поиск и действия -->
+       <item>
+        <widget class="QWidget" name="row2" native="true">
+         <layout class="QHBoxLayout" name="horizontalLayoutRow2">
+          <item>
+           <widget class="QLineEdit" name="searchEdit">
+            <property name="placeholderText">
+             <string>Пункт назначения (например: Москва)</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="searchButton">
+            <property name="text">
+             <string>Найти рейсы</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="calculateFuelButton">
+            <property name="text">
+             <string>Рассчитать топливо</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="clearSearchButton">
+            <property name="text">
+             <string>Сбросить поиск</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+      </layout>
+     </widget>
+    </item>
+
+    <!-- ТАБЛИЦА -->
+    <item>
+     <widget class="QTableWidget" name="tableWidget">
+      <property name="alternatingRowColors">
+       <bool>true</bool>
+      </property>
+      <property name="selectionBehavior">
+       <enum>QAbstractItemView::SelectRows</enum>
+      </property>
+     </widget>
+    </item>
+
+    <!-- НИЖНЯЯ ПАНЕЛЬ (результат топлива) -->
+    <item>
+     <widget class="QWidget" name="bottomPanel" native="true">
+      <layout class="QHBoxLayout" name="horizontalLayoutBottom">
+       <item>
+        <widget class="QLabel" name="fuelLabel">
+         <property name="font">
+          <font>
+           <pointsize>12</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Общий расход топлива: -- кг</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacerBottom">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>900</width>
+     <height>22</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
